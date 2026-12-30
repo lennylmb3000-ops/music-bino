@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 240">
+<defs>
+<linearGradient id="a" x2=".8" y2="1"><stop stop-color="#f2dcff"/><stop offset=".48" stop-color="#ba85ff"/><stop offset="1" stop-color="#7840ee"/></linearGradient>
+<linearGradient id="b" x2="1" y2=".5"><stop stop-color="#0a0614"/><stop offset=".32" stop-color="#463166"/><stop offset=".57" stop-color="#100a1e"/><stop offset=".85" stop-color="#362454"/><stop offset="1" stop-color="#100921"/></linearGradient>
+<path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12" fill="#ead7ff"/>
+<g id="q"><rect width="29" height="29" rx="5" fill="none" stroke="#29154e" stroke-width="7"/><rect x="9" y="9" width="11" height="11" rx="2"/></g>
+</defs>
+<ellipse cx="130" cy="210" rx="69" ry="7" fill="#120826" opacity=".35"/>
+<g transform="translate(158 99)"><circle r="73" fill="url(#b)" stroke="#bb91ff" stroke-width="1.6"/>
+<g fill="none" stroke="#cda7ff" opacity=".23"><circle r="68"/><circle r="64"/><circle r="60"/><circle r="53"/><circle r="49"/><circle r="45"/><circle r="39"/><circle r="35"/></g>
+<circle r="29" fill="url(#a)"/><circle r="7" fill="#211332"/></g>
+<g transform="rotate(-13 101 133)" fill="#29154e">
+<rect x="41" y="76" width="120" height="124" rx="17" fill="#5924bc"/>
+<rect x="41" y="71" width="120" height="124" rx="17" fill="url(#a)" stroke="#e5cfff" stroke-width="2"/>
+<use href="#q" x="62" y="94"/><use href="#q" x="111" y="94"/><use href="#q" x="62" y="143"/>
+<path d="M108 140h12v10h10v-10h13v20h-10v-3h-14v18h-11zm21 25h14v10h-14Z"/>
+</g>
+<use href="#star" x="57" y="42"/><use href="#star" x="209" y="182"/><use href="#star" transform="translate(231 38) scale(.6)"/>
+<circle cx="27" cy="80" r="3" fill="#b57bff"/><circle cx="192" cy="198" r="3" fill="#cbabff"/></svg>
