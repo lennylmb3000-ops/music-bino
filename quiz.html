@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0a13">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Quizkarten · Music Bingo</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/180.png">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./quiz.css">
+<script defer src="./qrcode.js"></script>
+<script type="module" src="./quiz.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 32 32"><path d="M3 14v5m6-11v16m7-21v26m7-19v12m6-9v5"/></svg>MUSIC&nbsp;<b>BINGO</b></div>
+<a class="switch" href="./">Scanner</a></header>
+<main>
+<section id="setup">
+<h1>Quizkarten</h1>
+<p>Stell deinen eigenen Kartenstapel zusammen.</p>
+<form>
+<label for="source">Musikauswahl</label>
+<select id="source"><option value="hits">Bekannte Hits</option><option value="all">Ganzer Katalog</option><option value="csv">Eigene Playlist laden …</option></select>
+<div id="importer" hidden>
+<input type="file" id="file" accept=".csv,.tsv,.txt,text/csv">
+<small>CSV mit Track-URI oder Link, Titel, Interpret und Jahr. Ein Playlistlink allein reicht nicht. <a href="./beispiel.csv" download>Beispiel laden</a></small>
+<small id="feedback" role="status"></small>
+</div>
+<label for="theme">Thema, Song oder Interpret</label>
+<input id="theme" type="search" placeholder="z. B. Liebe, Sommer, Madonna">
+<div id="tags"><button type="button">Liebe</button><button type="button">Sommer</button><button type="button">Party</button><button type="button">Nacht</button></div>
+<label for="genre">Genre</label><select id="genre"></select>
+<div class="dates"><label>Von<input id="from" type="number" inputmode="numeric" min="1000" max="9999"></label>
+<label>Bis<input id="to" type="number" inputmode="numeric" min="1000" max="9999"></label></div>
+<div class="summary"><span role="status" id="count"></span><button type="reset">Zurücksetzen</button></div>
+<button class="primary" id="play">Runde starten <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form>
+<small>Scanne die Karten mit einem zweiten Gerät. Spotify kann dort die Lösung anzeigen.</small>
+</section>
+<section hidden id="game">
+<div class="summary"><button id="back">‹ Filter ändern</button><span id="position" aria-live="polite"></span></div>
+<progress id="progress" value="1" max="1"></progress>
+<div id="card">
+<div id="front"><strong>SCAN &amp; RATE</strong><canvas aria-label="QR-Code zum Spotify-Track"></canvas>
+<p>Mit der Handykamera scannen</p></div>
+<div id="solution" hidden aria-live="polite"><strong id="year"></strong><h2 id="title"></h2><p id="artist"></p></div>
+</div>
+<button class="primary" id="flip">Karte umdrehen</button>
+<button id="next">Nächste Karte →</button>
+<a id="track" rel="noreferrer" target="_blank">Auf diesem Gerät in Spotify öffnen ↗</a>
+</section>
+</main></body></html>

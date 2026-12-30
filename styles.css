@@ -43,4 +43,9 @@ dialog .primary{margin-top:20px}
 [role=alert]{color:#ffcbab;margin-bottom:16px}
 @media(max-height:740px){main{margin-top:12px}.viewer{height:44svh;margin:14px 0}.frame{width:min(78%,max(165px,31svh))}.primary{min-height:54px}#manual,#nextCard{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.switch{width:fit-content;min-height:42px;padding:0 16px;color:#dac4ff;font-size:15px;background:#281a41;border:1px solid #55377c;border-radius:22px}
+.quiz-link{margin:0 auto 16px}
+main:has(.quiz-link){margin-top:14px}
+@media(max-height:820px){main:has(.quiz-link) .viewer{height:42svh;margin:12px 0}main:has(.quiz-link) .frame{width:min(75%,29svh)}}
+@media(max-height:670px){.quiz-link{margin-bottom:6px;min-height:36px}main:has(.quiz-link){margin-top:6px}main:has(.quiz-link) .viewer{min-height:200px;height:38svh}main:has(.quiz-link) .frame{width:min(70%,24svh)}}
 
