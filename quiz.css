@@ -13,6 +13,7 @@ input,select{display:block;font:inherit;width:100%;padding:12px;background:#100c
 button:disabled{opacity:.5;cursor:default}
 small{display:block;line-height:1.55;color:#bab0cc;margin:10px auto}
 small a{display:inline;text-decoration:underline}
+details{font-size:14px;color:#c9b8e4;margin-top:16px}summary{cursor:pointer}
 progress{width:100%;height:7px;accent-color:#b78aff}
 #card{position:relative;display:grid;place-items:center;min-height:min(53svh,500px);background:radial-gradient(ellipse at 50% 30%,#503085,#231737 76%);border-color:#7850ab;overflow-wrap:anywhere;text-align:center;padding:clamp(14px,4vw,25px);box-shadow:0 14px 40px #0004}
 #card>div{width:100%;min-width:0}

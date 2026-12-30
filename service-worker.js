@@ -1,7 +1,8 @@
 const prefix = 'music-bingo:' + self.registration.scope + ':'
-const version = prefix + '2'
+const version = prefix + '3'
 const files = ['./','./index.html','./styles.css','./card.svg','./jsQR.js','./app.js','./scanner.js',
   './quiz.html','./quiz.css','./quiz.js','./deck.js','./catalog.js','./qrcode.js','./beispiel.csv',
+  './charts.js','./classics.js','./CDLA-Sharing-1.0.txt',
   './manifest.webmanifest','./icons/180.png','./icons/192.png','./icons/512.png']
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache => cache.addAll(files)))

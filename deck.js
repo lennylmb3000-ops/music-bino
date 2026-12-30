@@ -9,6 +9,7 @@ const themes = {
   weihnachten:/weihnacht|christmas|santa|jingle bells|feliz navidad|xmas/
 }
 export const genres = {
+  'Ami-Rap & Trap':/ami-rap|\btrap\b/, 'Deutschrap':/deutschrap|german (hip.hop|rap)/, 'US-Rap':/us-rap|american hip.hop/,
   'Pop':/pop/, 'Rock':/rock|punk|grunge/, 'Hip-Hop & Rap':/hip[- ]?hop|rap\b|trap\b/,
   'Dance & Elektro':/dance|house|electro|edm|techno|trance|dubstep/,
   'R&B & Soul':/r&b|rhythm and blues|soul/, 'Disco & Funk':/disco|funk/,
@@ -19,6 +20,7 @@ export function matches(t,{from,to,theme,genre}) {
   if ((from && t.year<from)||(to && t.year>to)) return false
   if (genre && !genres[genre].test(clean(t.genre))) return false
   const key=clean(theme.trim())
+  if(!key)return true
   const text=clean([t.title,t.artist,t.genre].join(' '))
   return text.includes(key) || (Object.hasOwn(themes,key) && themes[key].test(text))
 }

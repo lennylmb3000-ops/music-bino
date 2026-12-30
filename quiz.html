@@ -22,14 +22,14 @@
 <p>Stell deinen eigenen Kartenstapel zusammen.</p>
 <form>
 <label for="source">Musikauswahl</label>
-<select id="source"><option value="hits">Bekannte Hits</option><option value="all">Ganzer Katalog</option><option value="csv">Eigene Playlist laden …</option></select>
+<select id="source"><option value="mix">Pop &amp; Rap · 2000–2026</option><option value="hits">Bekannte Hits</option><option value="all">Ganzer Katalog</option><option value="csv">Eigene Playlist laden …</option></select>
 <div id="importer" hidden>
 <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv">
 <small>CSV mit Track-URI oder Link, Titel, Interpret und Jahr. Ein Playlistlink allein reicht nicht. <a href="./beispiel.csv" download>Beispiel laden</a></small>
 <small id="feedback" role="status"></small>
 </div>
 <label for="theme">Thema, Song oder Interpret</label>
-<input id="theme" type="search" placeholder="z. B. Liebe, Sommer, Madonna">
+<input id="theme" type="search" placeholder="z. B. Travis Scott, Pashanim, Sommer">
 <div id="tags"><button type="button">Liebe</button><button type="button">Sommer</button><button type="button">Party</button><button type="button">Nacht</button></div>
 <label for="genre">Genre</label><select id="genre"></select>
 <div class="dates"><label>Von<input id="from" type="number" inputmode="numeric" min="1000" max="9999"></label>
@@ -38,6 +38,9 @@
 <button class="primary" id="play">Runde starten <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
 </form>
 <small>Scanne die Karten mit einem zweiten Gerät. Spotify kann dort die Lösung anzeigen.</small>
+<details><summary>Über die Karten &amp; Datenquellen</summary>
+<small>Genres orientieren sich am Hauptact. Der Ami-Rap-Mix enthält auch internationale Features und Acts wie Drake. Das Jahr kann sich auf die Albumversion beziehen.</small>
+<small>Titeldaten ausgewählt, gekürzt, nach Interpret gruppiert und mit Genres ergänzt. <a href="https://www.kaggle.com/datasets/gonzalopezgil/spotify-charts-daily-updated">gonzalopezgil · Spotify Charts</a> unter <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="https://www.kaggle.com/datasets/yamaerenay/spotify-dataset-19212020-600k-tracks">Yama Eren Ay · Spotify Dataset</a> unter <a href="./CDLA-Sharing-1.0.txt">CDLA Sharing 1.0</a>. Weitere Daten von <a href="https://www.wikidata.org/wiki/Property:P2207">Wikidata (CC0)</a>.</small></details>
 </section>
 <section hidden id="game">
 <div class="summary"><button id="back">‹ Filter ändern</button><span id="position" aria-live="polite"></span></div>

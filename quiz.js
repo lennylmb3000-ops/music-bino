@@ -1,15 +1,19 @@
-import songs from './catalog.js'
+import original from './catalog.js'
+import classics from './classics.js'
+import charts from './charts.js'
 import {genres,matches,parseList,shuffle} from './deck.js'
+const songs=[...original,...classics,...charts]
+const mix=songs.filter(t=>t.year>=2000 && t.year<=2026 && /pop|rap\b|hip[- ]?hop|r&b|soul/i.test(t.genre))
+const hits=original.filter(t=>t.hit)
 const $=id=>document.getElementById(id)
 const form=document.querySelector('form')
 let imported=[],pool=[],deck=[],index=0,loadId=0
-const source=()=> $('source').value==='csv'?imported:$('source').value==='hits'?songs.filter(t=>t.hit):songs
+const source=()=>({csv:imported,mix,hits,all:songs})[$('source').value]
 function initSource(){
   $('importer').hidden=$('source').value!=='csv'
   const tracks=source()
-  const years=tracks.map(t=>t.year)
-  $('from').placeholder=years.length?Math.min(...years):'Jahr'
-  $('to').placeholder=years.length?Math.max(...years):'Jahr'
+  $('from').placeholder=tracks.length?tracks.reduce((v,t)=>Math.min(v,t.year),Infinity):'Jahr'
+  $('to').placeholder=tracks.length?tracks.reduce((v,t)=>Math.max(v,t.year),0):'Jahr'
   $('genre').replaceChildren(new Option('Alle Genres',''))
   for(const name of Object.keys(genres)) {
     if(tracks.some(t=>matches(t,{genre:name,theme:''}))) $('genre').add(new Option(name,name))
@@ -107,4 +111,10 @@ $('back').onclick=()=>{
   window.scrollTo(0,0)
 }
 initSource()
+const presets={ami:'Ami-Rap & Trap',de:'Deutschrap',us:'US-Rap',pop:'Pop',hiphop:'Hip-Hop & Rap'}
+const preset=new URLSearchParams(location.search).get('mix')
+if(Object.hasOwn(presets,preset)){
+  $('genre').value=presets[preset]
+  update()
+}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./service-worker.js').catch(()=>{})
